@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* Dark mode follows the data-theme attribute set from Settings. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Colour tokens: change these to re-theme the whole app. */
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --surface-2: #efeee9;
+  --line: #e2e0da;
+  --ink: #1c1b19;
+  --muted: #6b6862;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-fg: #ffffff;
+  --accent-soft: #eef0ff;
+  --danger: #c2410c;
+}
+
+[data-theme="dark"] {
+  --bg: #111111;
+  --surface: #1a1a1a;
+  --surface-2: #262626;
+  --line: #2f2f2f;
+  --ink: #ececec;
+  --muted: #a3a3a3;
+  --accent: #8b8cf8;
+  --accent-hover: #a5a6fa;
+  --accent-fg: #111111;
+  --accent-soft: #23233d;
+  --danger: #fb923c;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* Formatting for AI-written Markdown. */
+.md {
+  line-height: 1.7;
+}
+.md > :first-child {
+  margin-top: 0;
+}
+.md h1,
+.md h2,
+.md h3 {
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 1.4em 0 0.5em;
+}
+.md h1 { font-size: 1.3rem; }
+.md h2 { font-size: 1.15rem; }
+.md h3 { font-size: 1.02rem; }
+.md p { margin: 0.7em 0; }
+.md ul,
+.md ol {
+  margin: 0.7em 0;
+  padding-left: 1.4em;
+}
+.md ul { list-style: disc; }
+.md ol { list-style: decimal; }
+.md li { margin: 0.3em 0; }
+.md strong { font-weight: 600; }
+.md a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.md code {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.9em;
+  background: var(--surface-2);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+.md blockquote {
+  border-left: 3px solid var(--line);
+  padding-left: 1em;
+  color: var(--muted);
+}
+.md hr {
+  border-color: var(--line);
+  margin: 1.5em 0;
+}
+
+/* Clickable timestamp chips, e.g. [3:05] */
+.ts {
+  display: inline-block;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.78em;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 0 0.5em;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  vertical-align: 0.1em;
+  cursor: pointer;
+}
+.ts:hover {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
