@@ -1,5 +1,7 @@
 # Explainr
 
+**Live site: [explainr-eight.vercel.app](https://explainr-eight.vercel.app/)** (needs the access code from my CV)
+
 **Paste a YouTube link and get the video explained the way you want:** simply, as quick bullets, as study notes, as steps you can follow, or in your own words ("explain it with football analogies"). Then ask follow-up questions about the video.
 
 It started as a personal tool. I was already using an AI workflow to learn from videos, and wanted a proper app for it with a dashboard and my own settings.
