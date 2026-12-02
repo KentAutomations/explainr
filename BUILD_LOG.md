@@ -48,4 +48,19 @@ What I decided, what broke and how I fixed it. Rewrite these entries in your own
 
 **First real search:** on "But what is a neural network?", the AI searched for *neural networks explained simply*, *gradient descent backpropagation explained* and *build neural network from scratch python*. It recommended chapters 2, 3 and 4 of the same series (in order), a "build it from scratch in Python" video, StatQuest's overview and a 3-minute gradient descent explainer. That's a good mix of "next chapter", "go deeper" and "try it yourself". It took about 15 seconds.
 
-**Bug found and fixed:** the chat and the similar-videos results were saved separately, and each could overwrite the other with an old copy. Now each update merges into the latest saved version.
+**Bug found and fixed (similar videos):** the chat and the similar-videos results were saved separately, and each could overwrite the other with an old copy. Now each update merges into the latest saved version.
+
+---
+
+## 2 Dec 2026: Going live (GitHub + Vercel)
+
+**Protecting my API credit.** Every explanation costs money, so the public site needs an **access code** before anyone can use the AI. The server checks it on every request (a constant-time comparison, with wrong guesses slowed down), and my Anthropic monthly spending limit is a second safety net. On my own computer there's no code.
+
+**"It works on my computer but not online."** After deploying to Vercel, a video failed with "Couldn't get captions". I ran the transcript test locally on the same video and it worked, giving a 38,000-character transcript. So the video was fine and the problem was where the request came from: **YouTube blocks transcript requests from cloud servers** but not from home internet.
+
+**Fix: a fallback transcript service (Supadata).**
+- The site still tries YouTube directly first (free), and only uses Supadata when that fails.
+- I read Supadata's docs before building. Its free plan gives 100 transcripts a month. It can also *generate* transcripts with AI, but that costs 2 credits per minute of video, so I only request a video's real captions (`mode=native`).
+- Long videos are processed in the background, so the code polls until the job is finished.
+- **Caching:** follow-up questions used to fetch the transcript again, which would cost a credit each time. Transcripts are now kept in memory for an hour.
+- Tested: Supadata returned the transcript of the video that had failed.
