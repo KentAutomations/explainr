@@ -12,6 +12,7 @@ import type { SavedExplanation, Settings } from "./types";
 
 const SETTINGS_KEY = "explainr.settings.v1";
 const HISTORY_KEY = "explainr.history.v1";
+const ACCESS_KEY = "explainr.access.v1";
 const CHANGE_EVENT = "explainr:storage";
 
 function read(key: string): string | null {
@@ -91,6 +92,35 @@ export function useHydrated(): boolean {
     () => true,
     () => false,
   );
+}
+
+/** The live site's access code, remembered after it's entered once. */
+export function useAccessCode(): string | null {
+  return useSyncExternalStore(subscribe, getAccessCode, () => null);
+}
+
+export function getAccessCode(): string | null {
+  return read(ACCESS_KEY);
+}
+
+export function setAccessCode(code: string) {
+  try {
+    localStorage.setItem(ACCESS_KEY, code);
+  } catch {
+    // Storage blocked: the code will be asked for again next time.
+  } finally {
+    window.dispatchEvent(new Event(CHANGE_EVENT));
+  }
+}
+
+export function clearAccessCode() {
+  try {
+    localStorage.removeItem(ACCESS_KEY);
+  } catch {
+    // Nothing to clear.
+  } finally {
+    window.dispatchEvent(new Event(CHANGE_EVENT));
+  }
 }
 
 export function saveSettings(settings: Settings) {

@@ -5,6 +5,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { apiPost } from "@/lib/api";
 import { updateExplanation } from "@/lib/storage";
 import type { SavedExplanation, SimilarResult } from "@/lib/types";
 import { thumbnailUrl, watchUrl } from "@/lib/youtube";
@@ -33,15 +34,11 @@ export default function SimilarVideos({ item }: { item: SavedExplanation }) {
     setStep(0);
     setError(null);
     try {
-      const res = await fetch("/api/similar", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          videoId: item.videoId,
-          title: item.title,
-          explanation: item.explanation,
-          language: item.options.language,
-        }),
+      const res = await apiPost("/api/similar", {
+        videoId: item.videoId,
+        title: item.title,
+        explanation: item.explanation,
+        language: item.options.language,
       });
       const data = (await res.json().catch(() => ({}))) as SimilarResult & { error?: string };
       if (!res.ok) throw new Error(data.error ?? `Request failed (${res.status}).`);

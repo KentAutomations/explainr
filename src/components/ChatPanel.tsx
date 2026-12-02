@@ -5,6 +5,7 @@
 
 import { useState } from "react";
 import ExplanationText from "./ExplanationText";
+import { apiPost } from "@/lib/api";
 import { updateExplanation } from "@/lib/storage";
 import { readTextStream } from "@/lib/stream";
 import type { ChatMessage, SavedExplanation } from "@/lib/types";
@@ -39,17 +40,13 @@ export default function ChatPanel({
     setPending("");
 
     try {
-      const res = await fetch("/api/ask", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          videoId: item.videoId,
-          title: item.title,
-          options: item.options,
-          explanation: item.explanation,
-          chat: history,
-          question,
-        }),
+      const res = await apiPost("/api/ask", {
+        videoId: item.videoId,
+        title: item.title,
+        options: item.options,
+        explanation: item.explanation,
+        chat: history,
+        question,
       });
       const answer = await readTextStream(res, setPending);
       const next: ChatMessage[] = [

@@ -65,6 +65,7 @@ Both AI steps use **structured outputs**: Claude must reply in an exact JSON sha
 - **Transcript compression.** Caption lines are merged into roughly 20-second blocks, each with one timestamp. This cuts the size of what's sent to the AI while keeping timestamps useful.
 - **Low "effort" setting.** Summarising is a light task, so the model runs at low effort to keep it quick and cheap.
 - **No accounts (yet).** Settings and history are stored in your browser, which keeps version 1 simple and private. Nothing is saved on a server.
+- **Access code on the live site.** Every AI request costs money, so the hosted version needs an access code (set with the `ACCESS_CODE` environment variable). The server checks it on every request using a constant-time comparison, and wrong guesses are slowed down. If `ACCESS_CODE` isn't set, as when running locally, nothing is locked. An Anthropic monthly spending limit is a second safety net.
 - **Server-side validation.** The API checks every request (valid link, known options, length limits) before anything is sent to the AI, because anyone can call an API directly.
 
 ## Running it yourself

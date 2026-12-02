@@ -2,6 +2,7 @@
 // Finds YouTube videos similar to one that's been explained.
 
 import { NextResponse } from "next/server";
+import { requireAccess } from "@/lib/access";
 import { ClaudeError, hasApiKey } from "@/lib/claude";
 import { findSimilarVideos } from "@/lib/similar";
 import { isRecord } from "@/lib/validate";
@@ -13,6 +14,9 @@ export const maxDuration = 60;
 const fail = (error: string, status = 400) => NextResponse.json({ error }, { status });
 
 export async function POST(req: Request) {
+  const denied = await requireAccess(req);
+  if (denied) return denied;
+
   if (!hasApiKey()) {
     return fail("No Anthropic API key set. Add ANTHROPIC_API_KEY to .env.local and restart the server.", 500);
   }

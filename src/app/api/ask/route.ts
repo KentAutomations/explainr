@@ -4,6 +4,7 @@
 // questions and answers -> new question, so the AI has the full context.
 
 import { NextResponse } from "next/server";
+import { requireAccess } from "@/lib/access";
 import { hasApiKey, streamClaude } from "@/lib/claude";
 import { buildExplainRequest, buildFollowUp, buildSystemPrompt } from "@/lib/prompts";
 import { getTranscript, TranscriptError } from "@/lib/transcript";
@@ -15,6 +16,9 @@ export const maxDuration = 60;
 const fail = (error: string, status = 400) => NextResponse.json({ error }, { status });
 
 export async function POST(req: Request) {
+  const denied = await requireAccess(req);
+  if (denied) return denied;
+
   if (!hasApiKey()) {
     return fail("No API key set. Add ANTHROPIC_API_KEY to .env.local and restart the server.", 500);
   }

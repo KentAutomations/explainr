@@ -7,6 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useState, type FormEvent } from "react";
 import StylePicker from "@/components/StylePicker";
 import Workspace from "@/components/Workspace";
+import { apiPost } from "@/lib/api";
 import { saveExplanation, useSettings } from "@/lib/storage";
 import { readTextStream } from "@/lib/stream";
 import { lengthLabel, readingLabel } from "@/lib/styles";
@@ -74,11 +75,7 @@ function Home({ prefillId }: { prefillId: string | null }) {
     setResult(current);
 
     try {
-      const res = await fetch("/api/explain", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: input, ...options }),
-      });
+      const res = await apiPost("/api/explain", { url: input, ...options });
       const title = decodeURIComponent(res.headers.get("X-Video-Title") ?? "");
       if (title) current = { ...current, title };
       setResult(current);
